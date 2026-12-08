@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Data Analyst Projects</title><style>
+:root{color-scheme:light;--ink:#172b31;--muted:#48616a;--line:#d2e2e3;--paper:#f2f7f7;--green:#0a654d;--blue:#3560b0;--amber:#9b4409;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}
+main{max-width:1110px;margin:auto;padding:0 26px 64px}
+.hero{background:#133a39;color:#f8fffb;padding:43px 26px 33px}
+.hero-inner{max-width:1058px;margin:auto}.hero p{color:#d0e5dc}.hero strong{color:#fff}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.1rem,6vw,4.2rem);line-height:1.02;letter-spacing:-.06em;margin:8px 0 14px}
+h2{font-size:clamp(1.62rem,4.3vw,2.5rem);line-height:1.13;letter-spacing:-.045em}
+h3{font-size:1.17rem;margin-bottom:8px}.eyebrow{font-size:.87rem;font-weight:800;color:var(--green)}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:23px}a{color:inherit}nav a{padding:8px 12px;border:1px solid #76a39b;border-radius:8px;color:white;font-weight:700}
+section{padding-top:36px;scroll-margin-top:15px}.intro{color:var(--muted);margin:8px 0 17px;max-width:780px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:13px}
+.kpi,.panel,details{background:white;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi dt,.hint{font-size:.89rem;color:var(--muted)}.kpi dd{margin:3px 0 0;font-size:clamp(1.28rem,3vw,1.85rem);font-weight:800}.flag{color:var(--amber)}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:13px;margin:13px 0}
+.scroll{overflow:auto}.chart{padding-top:6px}.legend{color:var(--muted);font-size:.88rem;margin-bottom:9px}
+.chart-row{margin:10px 0 12px}.chart-row strong{font-size:.9rem}.chart-value{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-top:4px}
+.chart-track{flex:1;height:8px;border-radius:8px;background:#e9f1f2;overflow:hidden}.chart-bar{display:block;height:100%;background:var(--blue);border-radius:8px}.chart-value.current .chart-bar{background:var(--green)}
+.chart-value span:last-child{min-width:51px;text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f0f7f6;font-weight:750}
+details{margin:13px 0;color:var(--muted)}summary{cursor:pointer;font-weight:750;color:var(--ink)}details p{margin-top:8px}
+.recommendation{border-left:4px solid var(--green);padding:10px 13px;margin-top:12px;background:#eaf6f0}
+:focus-visible{outline:3px solid #3560b0;outline-offset:3px}
+@media(max-width:780px){.split{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}}
+@media(max-width:490px){main,.hero{padding-inline:14px}th,td{padding:6px}.panel{padding:12px}}
+</style></head>
+<body>
+<header class="hero"><div class="hero-inner">
+  <p><strong>Naveen Sivakumar</strong> · Python and SQLite</p>
+  <h1>AI Data Analyst Projects</h1>
+  <p>Two reproducible case studies using simulated reviews and request logs.</p>
+  <nav aria-label="Case studies"><a href="#eval">Quality audit</a><a href="#monitor">Drift monitor</a></nav>
+</div></header>
+<main>
+<section id="eval">
+  <p class="eyebrow">AI EVALUATION</p>
+  <h2>LLM Response Quality Audit</h2>
+  <p class="intro">Would you release the candidate? The two variants are evaluated on the same support cases using adjudicated synthetic labels.</p>
+  <div class="kpis">
+    <dl class="kpi"><dt>Paired cases</dt><dd>800</dd></dl>
+    <dl class="kpi"><dt>Overall candidate acceptance</dt><dd>91.5%</dd></dl>
+    <dl class="kpi"><dt>Release decision</dt><dd class="flag">Hold release</dd></dl>
+  </div>
+  <div class="split">
+    <div class="panel"><h3>Acceptance by intent</h3><div class="scroll" role="region" aria-label="Acceptance by intent" tabindex="0"><table aria-label="Acceptance by intent"><thead><tr><th scope="col">Intent</th><th scope="col">Pairs</th><th scope="col">Baseline</th><th scope="col">Candidate</th><th scope="col">Change</th></tr></thead><tbody><tr><td>Overall</td><td>800</td><td>89.6%</td><td>91.5%</td><td>+1.9 pp</td></tr><tr><td>Account access</td><td>200</td><td>87.0%</td><td>94.0%</td><td>+7.0 pp</td></tr><tr><td>Billing questions</td><td>200</td><td>89.5%</td><td>94.5%</td><td>+5.0 pp</td></tr><tr><td>Order status</td><td>200</td><td>88.5%</td><td>95.0%</td><td>+6.5 pp</td></tr><tr><td>Refund eligibility</td><td>200</td><td>93.5%</td><td>82.5%</td><td>-11.0 pp</td></tr></tbody></table></div>
+      <p class="recommendation"><strong>Quality gate.</strong> Refund eligibility: Candidate pass rate below intent floor</p>
+    </div>
+    <div class="panel"><h3>Baseline and candidate by intent</h3><div class="chart"><p class="legend">Blue is baseline · Green is candidate</p><div class="chart-row"><strong>Account access</strong><div class="chart-value"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:87.000%"></span></span><span>87.0%</span></div><div class="chart-value current"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:94.000%"></span></span><span>94.0%</span></div></div><div class="chart-row"><strong>Billing questions</strong><div class="chart-value"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:89.500%"></span></span><span>89.5%</span></div><div class="chart-value current"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:94.500%"></span></span><span>94.5%</span></div></div><div class="chart-row"><strong>Order status</strong><div class="chart-value"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:88.500%"></span></span><span>88.5%</span></div><div class="chart-value current"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:95.000%"></span></span><span>95.0%</span></div></div><div class="chart-row"><strong>Refund eligibility</strong><div class="chart-value"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:93.500%"></span></span><span>93.5%</span></div><div class="chart-value current"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:82.500%"></span></span><span>82.5%</span></div></div></div></div>
+  </div>
+  <div class="split">
+    <div class="panel"><h3>Top candidate defects</h3><div class="scroll" role="region" aria-label="Top candidate failure modes" tabindex="0"><table aria-label="Top candidate failure modes"><thead><tr><th scope="col">Intent</th><th scope="col">Defect</th><th scope="col">Count</th></tr></thead><tbody><tr><td>Refund eligibility</td><td>Policy mismatch</td><td>23</td></tr><tr><td>Account access</td><td>Incomplete workflow</td><td>9</td></tr><tr><td>Billing questions</td><td>Unsupported claim</td><td>9</td></tr><tr><td>Order status</td><td>Unsupported claim</td><td>9</td></tr><tr><td>Refund eligibility</td><td>Incomplete workflow</td><td>6</td></tr><tr><td>Refund eligibility</td><td>Unsupported claim</td><td>4</td></tr></tbody></table></div></div>
+    <div class="panel"><h3>Reviewer calibration</h3>
+      <p>Raw agreement 91.3% · Cohen’s κ 0.59</p>
+      <p class="hint">139 reviewer disagreements across 1,600 evaluated outputs.</p>
+    </div>
+  </div>
+  <details>
+    <summary>Sample uncertainty and the paired comparison</summary>
+    <p>The candidate’s overall 95% Wilson interval is 89.4% to 93.2%. The paired table has 78 improvements and 63 regressions. The exact two-sided McNemar p-value is 0.238. The release policy checks each intent separately and uses practical thresholds.</p>
+  </details>
+</section>
+<section id="monitor">
+  <p class="eyebrow">PRODUCTION MONITORING</p>
+  <h2>Inference Reliability &amp; Drift Monitor</h2>
+  <p class="intro">Compare synthetic request logs across reference and current windows. Separate service failures from changes in inputs and telemetry.</p>
+  <div class="kpis">
+    <dl class="kpi"><dt>Synthetic requests</dt><dd>4,800</dd></dl>
+    <dl class="kpi"><dt>Current API p95 latency</dt><dd class="flag">1,800 ms</dd></dl>
+    <dl class="kpi"><dt>Current API error rate</dt><dd class="flag">8.7%</dd></dl>
+  </div>
+  <div class="split">
+    <div class="panel"><h3>Service reliability by channel</h3><div class="scroll" role="region" aria-label="Reference and current channel metrics" tabindex="0"><table aria-label="Reference and current channel metrics"><thead><tr><th scope="col">Channel</th><th scope="col">Ref p95</th><th scope="col">Now p95</th><th scope="col">Ref errors</th><th scope="col">Now errors</th><th scope="col">Input PSI</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Overall</td><td>450 ms</td><td>743 ms</td><td>2.0%</td><td>4.8%</td><td>0.264</td><td>Investigate</td></tr><tr><td>API</td><td>455 ms</td><td>1800 ms</td><td>2.2%</td><td>8.7%</td><td>1.175</td><td>Investigate</td></tr><tr><td>Web</td><td>436 ms</td><td>439 ms</td><td>1.8%</td><td>1.7%</td><td>0.003</td><td>Within limits</td></tr></tbody></table></div>
+      <p class="hint">API timeouts: 5 reference and 68 current. API token telemetry missingness changed by +8.6 pp.</p>
+    </div>
+    <div class="panel"><h3>API input token distribution</h3><div class="chart"><p class="legend">Blue is reference · Green is current</p><div class="chart-row"><strong>0–128</strong><div class="chart-value"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:43.797%"></span></span><span>43.8%</span></div><div class="chart-value current"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:14.749%"></span></span><span>14.7%</span></div></div><div class="chart-row"><strong>129–512</strong><div class="chart-value"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:40.807%"></span></span><span>40.8%</span></div><div class="chart-value current"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:23.246%"></span></span><span>23.2%</span></div></div><div class="chart-row"><strong>513–1024</strong><div class="chart-value"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:11.310%"></span></span><span>11.3%</span></div><div class="chart-value current"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:30.406%"></span></span><span>30.4%</span></div></div><div class="chart-row"><strong>1025+</strong><div class="chart-value"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:3.239%"></span></span><span>3.2%</span></div><div class="chart-value current"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:22.196%"></span></span><span>22.2%</span></div></div><div class="chart-row"><strong>Missing</strong><div class="chart-value"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:0.847%"></span></span><span>0.8%</span></div><div class="chart-value current"><span class="chart-track" aria-hidden="true"><span class="chart-bar" style="width:9.403%"></span></span><span>9.4%</span></div></div></div></div>
+  </div>
+  <details>
+    <summary>Alert thresholds and interpretation</summary>
+    <p>Review p95 above 500 ms or errors above 2.5%. Inspect input PSI at or above 0.20 or missingness increases of 4 pp. Require at least 200 requests per window and scope. These are demonstration thresholds. Use drift and missingness as leads to investigate.</p>
+  </details>
+</section></main>
+</body></html>
